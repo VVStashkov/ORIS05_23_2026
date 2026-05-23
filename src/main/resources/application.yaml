@@ -1,0 +1,33 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: chat-app
+
+  datasource:
+    url: jdbc:postgresql://localhost:5430/chatdb
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: true
+
+  freemarker:
+    suffix: .ftl
+    template-loader-path: classpath:/WEB-INF/templates/
+    cache: false
+    charset: UTF-8
+
+
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.web.socket: DEBUG
